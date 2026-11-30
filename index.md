@@ -10,9 +10,7 @@ title: "Project 4: A lighter steel footbridge"
 
 ## 1. Summary
 
-We picked the worked-example footbridge (15 m span, 3 m wide, 8 mm steel deck) and built
-everything ourselves: a 3D frame finite element code, adjoint gradients for every constraint,
-and a gradient-based optimizer. The design variables are the outer radii of all
+We selected the worked-example footbridge (15 m span, 3 m wide, 8 mm steel deck) and developed a computational approach that includes a 3D frame finite element code, adjoint gradients for every constraint, and a gradient-based optimizer. The design variables are the outer radii of all
 {{ s.n_members }} tubes, the truss depth at the ends, and the camber of the top chord.
 
 <div class="headline">
