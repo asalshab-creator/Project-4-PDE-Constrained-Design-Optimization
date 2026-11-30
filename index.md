@@ -6,7 +6,7 @@ title: "Project 4: A lighter steel footbridge"
 
 # A lighter steel footbridge: sizing and shaping a Pratt truss with adjoint gradients
 
-<p class="byline">Project 4, PDE-constrained design optimization · Team: <i>[your names here]</i></p>
+<p class="byline">Project 4, PDE-constrained design optimization · Team: <i>[Ali AL Shabibi, Ali Al Eidi, Omar Al Hinai, Fouad Al Qarrash]</i></p>
 
 ## 1. Summary
 
