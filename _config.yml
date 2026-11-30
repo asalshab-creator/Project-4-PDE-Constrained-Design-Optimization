@@ -1,0 +1,13 @@
+title: "Project 4: Footbridge optimization"
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  hard_wrap: false
+exclude:
+  - src
+  - results
+  - "*.py"
+  - requirements.txt
+  - README.md
+  - __pycache__

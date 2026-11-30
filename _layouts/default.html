@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | default: site.title }}</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<style>
+  body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #222;
+         max-width: 1100px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: .2rem; }
+  h2 { margin-top: 2.6rem; border-bottom: 1px solid #ddd; padding-bottom: .2rem; }
+  h3 { margin-top: 1.8rem; }
+  .byline { color: #666; margin-top: 0; }
+  table { border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+  th, td { border: 1px solid #ddd; padding: .35rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; }
+  img { max-width: 100%; }
+  code { background: #f3f3f3; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
+  pre { background: #f6f8fa; padding: .8rem; overflow-x: auto; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+  .headline { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0; }
+  .headline div { flex: 1 1 150px; background: #f3f6fa; border-radius: 6px; padding: .6rem .8rem; }
+  .headline b { display: block; font-size: 1.4rem; color: #08306b; }
+  figure { margin: 1.2rem 0; }
+  figcaption { font-size: .88rem; color: #555; }
+  /* viewer */
+  #bridge-viewer { margin: 1rem 0 2rem; }
+  .bv-controls { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; font-size: .88rem; }
+  .bv-controls select, .bv-controls button { font: inherit; }
+  .bv-controls input[type=range] { vertical-align: middle; width: 120px; }
+  .bv-legend { display: flex; align-items: center; gap: .5rem; font-size: .82rem; margin: .5rem 0; flex-wrap: wrap; }
+  .bv-bar { display: inline-block; width: 180px; height: 12px; border: 1px solid #bbb; }
+  .bv-over i { display: inline-block; width: 12px; height: 12px; background: #c0392b; vertical-align: middle; }
+  .bv-panels { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .bv-panel { flex: 1 1 320px; min-width: 0; }
+  .bv-panel h4 { margin: .2rem 0 .4rem; }
+  .bv-canvas { position: relative; height: 380px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+  .bv-canvas canvas { width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+  .bv-tip { position: absolute; display: none; background: rgba(255,255,255,.95); border: 1px solid #aaa;
+            border-radius: 4px; padding: .3rem .5rem; font-size: .78rem; line-height: 1.35; pointer-events: none; max-width: 190px; }
+  .bv-metrics { font-size: .8rem; width: 100%; display: table; }
+  .bv-metrics td { padding: .15rem .4rem; }
+  .bv-metrics td.bad { color: #a93226; font-weight: 600; }
+  .bv-metrics td.ok { color: #1e6b3a; }
+  .bv-note { font-size: .8rem; color: #666; }
+  @media (max-width: 700px) { .bv-canvas { height: 300px; } body { padding: .8rem; } }
+</style>
+</head>
+<body>
+{{ content }}
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+ "rows": [
+  {
+   "test": "V1 cantilever",
+   "quantity": "tip deflection, y-load (mm)",
+   "ours": 7.898355225651929,
+   "exact": 7.89835522565188,
+   "rel_err": 6.184808316148523e-15
+  },
+  {
+   "test": "V1 cantilever",
+   "quantity": "tip deflection, z-load (mm)",
+   "ours": 7.898355225651923,
+   "exact": 7.89835522565188,
+   "rel_err": 5.5101019543868655e-15
+  },
+  {
+   "test": "V1 cantilever",
+   "quantity": "tip slope, y-load (mrad)",
+   "ours": 5.923766419238934,
+   "exact": 5.92376641923891,
+   "rel_err": 4.048238170569942e-15
+  },
+  {
+   "test": "V1 cantilever",
+   "quantity": "tip twist (mrad)",
+   "ours": 3.8504481725052875,
+   "exact": 3.8504481725052915,
+   "rel_err": 1.0380097873256262e-15
+  },
+  {
+   "test": "V2 SS beam",
+   "quantity": "midspan deflection (mm)",
+   "ours": 19.745888064129442,
+   "exact": 19.745888064129698,
+   "rel_err": 1.2954362145823816e-14
+  },
+  {
+   "test": "V2 SS beam",
+   "quantity": "midspan bending stress (MPa)",
+   "ours": 118.47532905490948,
+   "exact": 118.47532838477821,
+   "rel_err": 5.656293850367249e-09
+  },
+  {
+   "test": "V2 SS beam, rotated",
+   "quantity": "midspan deflection (mm)",
+   "ours": 19.745888064127158,
+   "exact": 19.745888064129442,
+   "rel_err": 1.1568965083006697e-13
+  },
+  {
+   "test": "V2 SS beam, rotated",
+   "quantity": "max stress (MPa)",
+   "ours": 118.47532905490318,
+   "exact": 118.47532905490948,
+   "rel_err": 5.313687405684916e-14
+  },
+  {
+   "test": "V3 beam frequency",
+   "quantity": "f1, 8 elements (Hz)",
+   "ours": 16.66734790627067,
+   "exact": 16.6670738578668,
+   "rel_err": 1.6442502517681166e-05
+  },
+  {
+   "test": "V4 Euler column",
+   "quantity": "P_cr, 1 element (kN)",
+   "ours": 450.16404732063756,
+   "exact": 370.24508855399665,
+   "rel_err": 0.21585420370805408
+  },
+  {
+   "test": "V4 Euler column",
+   "quantity": "P_cr, 2 elements (kN)",
+   "ours": 373.03019331997416,
+   "exact": 370.24508855399665,
+   "rel_err": 0.007522327377399707
+  },
+  {
+   "test": "V4 Euler column",
+   "quantity": "P_cr, 4 elements (kN)",
+   "ours": 370.43470607449194,
+   "exact": 370.24508855399665,
+   "rel_err": 0.0005121405424602568
+  },
+  {
+   "test": "V5 free-free bridge",
+   "quantity": "number of zero-frequency modes",
+   "ours": 6,
+   "exact": 6,
+   "rel_err": 0.0,
+   "note": "7th eigenvalue / 6th = 8.9e+12"
+  },
+  {
+   "test": "V5 supported bridge",
+   "quantity": "sum of vertical reactions (kN)",
+   "ours": 282.63353780799775,
+   "exact": 282.6335378079941,
+   "rel_err": 1.2871716623959746e-14
+  },
+  {
+   "test": "V5 supported bridge",
+   "quantity": "sum of horizontal reactions (N)",
+   "ours": 4.851765829324272e-10,
+   "exact": 0.0,
+   "rel_err": 1.7166277813145792e-15
+  }
+ ],
+ "v3": {
+  "h": [
+   4.0,
+   2.0,
+   1.0,
+   0.5,
+   0.25
+  ],
+  "err": [
+   0.10991795668063754,
+   0.003946896917610476,
+   0.00025966224789167623,
+   1.6442502517681166e-05,
+   1.0310482648555813e-06
+  ],
+  "slope": 3.968830824895827
+ },
+ "free_free_eigs": [
+  -7.134681734299875e-10,
+  -3.6960257077112146e-10,
+  -7.33630933780205e-11,
+  9.443468229619612e-11,
+  1.6319767759398474e-10,
+  6.064333479827155e-10,
+  5378.6739514616465,
+  5396.777023607051,
+  5746.484876333054,
+  7437.098839363864
+ ]
+}
