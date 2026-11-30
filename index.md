@@ -17,7 +17,7 @@ and a gradient-based optimizer. The design variables are the outer radii of all
 
 <div class="headline">
   <div><b>{{ s.opt_steel }} kg</b>steel in the optimized bridge</div>
-  <div><b>{{ s.saving_vs_uniform_pct }} %</b>less steel than the lightest bridge with all tubes the same size ({{ s.uni.steel }} kg)</div>
+  <div><b>{{ s.saving_vs_uniform_pct }} %</b>less steel than the lightest feasible uniform design found in our parameter scan ({{ s.uni.steel }} kg)</div>
   <div><b>{{ s.opt.nf }}</b>fatigue factor of safety (the starting design had {{ s.init.nf }})</div>
   <div><b>{{ s.nit }} iterations</b>SLSQP, {{ s.n_design }} variables, about {{ s.time_s }} s on a laptop</div>
 </div>
@@ -25,8 +25,8 @@ and a gradient-based optimizer. The design variables are the outer radii of all
 The starting design (every tube 50 mm, 2 m deep) is actually slightly *lighter* than our
 optimum, but it is not a bridge you could build: its peak stress is {{ s.init.svm_max }} MPa against a
 fatigue limit of 53.3 MPa, so it fails both the static and the fatigue checks. The fair comparison is the
-lightest design with every tube the same size that passes everything: {{ s.uni.steel }} kg of
-steel. The optimizer passes every requirement with {{ s.opt_steel }} kg.
+lightest feasible uniform design found in our parameter scan: {{ s.uni.steel }} kg of
+steel. The optimized design satisfies all six requirements with {{ s.opt_steel }} kg.
 
 Two requirements set the design. **Fatigue (R2)** sizes the chords, diagonals, verticals and the
 floor system, and **slenderness (R6)** sizes the lightly loaded bracing and top struts. The
@@ -108,7 +108,7 @@ with $$r_i = 0.9r$$, $$A = \pi(r^2 - r_i^2)$$, $$I = \tfrac{\pi}{4}(r^4 - r_i^4)
 
 **Where 53.3 MPa comes from.** The load cycles between zero and the full value, so
 $$\sigma_a = \sigma_m = \sigma_{max}/2$$. With $$K_f = 0.7$$, the endurance strength is
-$$S_e = 0.7 \times 86.2 = 60.3$$ MPa, and
+$$S_e = 0.7 \times 86.2 = 60.34$$ MPa. The ultimate tensile strength is $$S_{ut} = 460$$ MPa. Using the Goodman fatigue criterion,
 
 $$
 n_f = \left(\frac{\sigma_a}{S_e} + \frac{\sigma_m}{S_{ut}}\right)^{-1} \ge 2
@@ -328,8 +328,8 @@ designs. All four reached the same optimum to the kilogram (table below), which 
 SLSQP in SciPy does not return multipliers, so we recovered them after convergence. We take the
 active set (constraints with $$g > -2\times10^{-4}$$, plus bounds that are hit) and solve the
 stationarity condition $$\nabla f + \sum_i \mu_i \nabla g_i = 0$$ with non-negative least squares. The
-residual is {{ s.kkt_residual }}, compared with $$\lVert\nabla f\rVert = $${{ s.kkt_gradnorm }}, so the KKT
-conditions hold. All the multipliers are positive.
+residual is {{ s.kkt_residual }}, compared with $$\lVert\nabla f\rVert = {{ s.kkt_gradnorm }}$$. The small residual indicates that the KKT stationarity condition is approximately satisfied. The recovered multipliers are non-negative.
+
 
 {% include kkt_table.md %}
 
