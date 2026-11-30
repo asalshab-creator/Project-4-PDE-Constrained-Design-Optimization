@@ -319,7 +319,7 @@ column of the history never changed. The camber now uses a 1 m scale, and the sa
 In the first ~60 iterations SLSQP trades feasibility for mass, so the mass dips below the start. It then climbs back as the fatigue violation is removed, and it settles once every constraint is satisfied.</figcaption></figure>
 
 **Several starts.** The problem is nonconvex in $$H$$ and $$c$$, so we ran four very different starting
-designs. All four reached the same optimum to the kilogram (table below), so this is very likely the global optimum for this parameterization.
+designs. All four reached the same optimum to the kilogram (table below), which increases confidence in the optimized solution. However, global optimality cannot be guaranteed for this parameterization.
 
 {% include runs_table.md %}
 
